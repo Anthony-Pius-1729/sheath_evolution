@@ -49,7 +49,7 @@ def inline(t):
     assert 'ZZLATEXPLACEHOLDER' not in t
     return t
 main_table_captions=[
-'Structural datasets. Extended (E) and contracted (C) PDB entities identify the five sheath references. Example author chain identifiers are case-sensitive deposited family members; selected contact-reference subunit keys were not archived.',
+'Structural datasets. Extended (E) and contracted (C) PDB entities identify the five sheath references. Example author chain identifiers are case-sensitive deposited family members. Selected contact-reference subunit keys were not recorded during the original analysis; retrospectively reconstructed identifiers are provided in Supplementary Table S1.',
 'Primary evolutionary datasets. Variable sites contain at least two distinct non-gap amino acids. The 223 fitted sites sum protein-specific samples from two systems, with two AFP proteins in one system.',
 'Adjusted remodeling associations and variable-site restrictions. Standardized coefficients describe rate SD per remodeling SD conditional on monomer RSA, WCN and GNM averaged across states. Intervals use ten-reference-position sequence windows; all intervals are sequence-block bootstrap estimates and variable-site documentation scope is explained in the Methods and Table S5.']
 supp_table_captions=['Structural references, cross-state modeled sequences and eligibility. E/C denotes extended/contracted; copy counts include both AFP families where deposited operators are applied. Full author chain sets and residue mappings accompany the table.',
@@ -264,7 +264,6 @@ not mandate a template; LaTeX upload handling still needs confirmation in the po
 The local `reproducibility_archive.zip` packages retained code/data. The public v1.0.1
 release distributes the complete versioned project through its Source code ZIP with
 `RELEASE_FILES_SHA256.csv` and `verify_release_files.py`. Manuscript documents are excluded.
-Separate archival-service deposition and DOI registration remain pending.
 To produce the main paper without the supplement, comment out `\\input{supplementary.tex}`.
 The supplement depends on the main preamble and is not a standalone document.
 
@@ -289,7 +288,7 @@ Source consistency, references, saved numbers, archive integrity and figure imag
 been checked. No TeX compiler is installed locally, so manuscript PDF compilation and
 final page-layout verification remain pending. Code and retained data are in the public GitHub repository
 https://github.com/Anthony-Pius-1729/sheath_evolution. Manuscript files remain local.
-The versioned code/data release is public; separate DOI deposition remains pending.
+The versioned code/data release is public.
 The bundle contains selected processed outputs,
 not the full retrieval cache, external tools or complete runnable analysis environment.
 '''

@@ -1,0 +1,102 @@
+{
+  "gnm_mode": "explicit",
+  "output": "/private/tmp/claude-501/s/287914102601/scratchpad/v101/reproducibility_check/reruns/reconstruction_9c7j25b5",
+  "comparisons": [
+    {
+      "system": "afp",
+      "family": "F1",
+      "sites": 84,
+      "identical_eligible_sets": true,
+      "max_absolute_difference": {
+        "R": 8.326672684688674e-17,
+        "rsa": 8.326672684688674e-17,
+        "wcn": 1.1102230246251565e-16,
+        "gnm": 1.1057821325266559e-13
+      },
+      "agreement_within_1e_10": true
+    },
+    {
+      "system": "afp",
+      "family": "F2",
+      "sites": 82,
+      "identical_eligible_sets": true,
+      "max_absolute_difference": {
+        "R": 8.326672684688674e-17,
+        "rsa": 8.326672684688674e-17,
+        "wcn": 2.220446049250313e-16,
+        "gnm": 1.0347278589506459e-13
+      },
+      "agreement_within_1e_10": true
+    },
+    {
+      "system": "diffocin",
+      "family": "F1",
+      "sites": 58,
+      "identical_eligible_sets": true,
+      "max_absolute_difference": {
+        "R": 5.551115123125783e-17,
+        "rsa": 8.326672684688674e-17,
+        "wcn": 1.1102230246251565e-16,
+        "gnm": 5.240252676230739e-14
+      },
+      "agreement_within_1e_10": true
+    }
+  ],
+  "reconstructed_references": [
+    {
+      "system": "afp",
+      "family": "F1",
+      "extended": {
+        "family": "F1",
+        "key": "C#1",
+        "ring": 1,
+        "azimuth": 4
+      },
+      "contracted": {
+        "family": "F1",
+        "key": "A#2",
+        "ring": 4,
+        "azimuth": 5
+      }
+    },
+    {
+      "system": "afp",
+      "family": "F2",
+      "extended": {
+        "family": "F2",
+        "key": "D#0",
+        "ring": 2,
+        "azimuth": 4
+      },
+      "contracted": {
+        "family": "F2",
+        "key": "B#0",
+        "ring": 3,
+        "azimuth": 0
+      }
+    },
+    {
+      "system": "diffocin",
+      "family": "F1",
+      "extended": {
+        "family": "F1",
+        "key": "g",
+        "ring": 1,
+        "azimuth": 2
+      },
+      "contracted": {
+        "family": "F1",
+        "key": "B",
+        "ring": 2,
+        "azimuth": 1
+      }
+    }
+  ],
+  "historical_execution_history_recovered": false,
+  "retained_files_written": false,
+  "python": "3.13.13",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "biopython": "1.88",
+  "passed": true
+}

@@ -24,14 +24,19 @@ under that restriction. An association was not detected in diffocin.
 
 | Primary dataset | Sequences | Fitted sites | Variable sites | Standardized remodeling coefficient | Sequence-block bootstrap 95% interval |
 |---|---:|---:|---:|---:|---|
-| AFP Afp2 | 27 | 84 | 51 | +0.435 | [+0.229, +0.636] |
-| AFP Afp3 | 31 | 81 | 64 | +0.425 | [+0.281, +0.544] |
-| Diffocin | 33 | 58 | 50 | +0.035 | [−0.173, +0.244] |
+| AFP Afp2 | 27 | 84 | 51 | +0.435 | [+0.200, +0.669] |
+| AFP Afp3 | 31 | 81 | 64 | +0.425 | [+0.214, +0.644] |
+| Diffocin | 33 | 58 | 50 | +0.035 | [−0.163, +0.273] |
 
-On variable sites, the coefficients and intervals are +0.275 [−0.023, +0.545] for Afp2,
-+0.355 [+0.189, +0.490] for Afp3, and −0.059 [−0.339, +0.234] for diffocin.
-Full-precision values are retained in [`results/hypothesis_test_primary.json`](results/hypothesis_test_primary.json)
-and [`results/sensitivity.json`](results/sensitivity.json).
+On variable sites, the coefficients and intervals are +0.275 [−0.024, +0.521] for Afp2,
++0.355 [+0.139, +0.556] for Afp3, and −0.059 [−0.304, +0.267] for diffocin.
+
+These are the corrected block-bootstrap intervals. The submitted version re-standardized the
+variables within each replicate, which made its intervals too narrow; standardization is now
+fixed at the original sample. Point estimates are unchanged, and no interval changed its
+relation to zero. The frozen [`results/hypothesis_test_primary.json`](results/hypothesis_test_primary.json)
+and [`results/sensitivity.json`](results/sensitivity.json) retain the submitted intervals; the
+corrected values at full precision are in [`revision_evb_26_0496/results/`](revision_evb_26_0496/results/).
 
 The three fitted datasets comprise **223 sites from two systems**. Afp2 and Afp3 belong to
 one AFP system and are not independent system-level replicates. Detecting an association
@@ -195,12 +200,11 @@ files are excluded even when present locally. Generated ZIP packages,
 extracted duplicate bundles, caches, downloaded article XML and local third-party tool builds
 are excluded from Git. The retained source and study data are versioned directly.
 
-The versioned [v1.0.1 release](https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.0.1)
+The versioned [v1.1.0 release](https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.1.0)
 provides the complete versioned project as its Source code ZIP, including reconstruction
-inputs and `RELEASE_FILES_SHA256.csv`. After extraction, run
-`python3 verify_release_files.py` to check those file hashes. The original
-v1.0.0 release is retained unchanged. GitHub release hosting
-does not assign a DOI; deposition with an archival service remains pending.
+inputs, the revision analyses and `RELEASE_FILES_SHA256.csv`. After extraction, run
+`python3 verify_release_files.py` to check those file hashes. The earlier
+v1.0.0 and v1.0.1 releases are retained unchanged.
 
 ### Local manuscript preparation
 
@@ -234,8 +238,9 @@ python3 reproducibility_check/verify_package.py
 This standard-library command checks saved reconstruction evidence and its manifests.
 It performs no structural recalculation. The package also supplies an optional
 `reproducibility_check/run_check.py` for independent reconstruction from the bundled
-coordinates, with the zero-mode treatment enabled by default. This wrapper was
-syntax-checked during packaging; the reconstruction was not repeated. See the
+coordinates, with the zero-mode treatment enabled by default. This wrapper has since been
+executed on release v1.0.1 and reproduced the eligible-site sets, remodeling and all three
+covariates; its report is in `revision_evb_26_0496/run_check_v1.0.1/`. See the
 [reconstruction instructions](reproducibility_check/REPRODUCIBILITY_CHECK.md) for commands,
 input hashes, selected subunit keys, the initial GNM failure and the provenance limits.
 
@@ -246,7 +251,9 @@ reproduction claim would exceed what has been preserved:
 
 - **Covariate definition:** the written specification names extended-state covariates, while
   the retained producer writes means across states. The reported models condition on the
-  actual means. An extended-state-only adjusted association has not been estimated.
+  actual means. State-specific covariates were recomputed during the revision: with
+  extended-state covariates the adjusted association was +0.419 (Afp2) and +0.418 (Afp3),
+  against +0.435 and +0.425 in the reported models.
 - **Structural provenance:** original mmCIF bytes/checksums, selected contact-reference keys,
   representative monomer-chain keys, candidate tie scores and separate descriptor arrays
   were not retained. A bounded reconstruction reproduces the retained inputs for the
@@ -274,13 +281,9 @@ above. No analyses were rerun to prepare this repository or README.
 
 The manuscript title is **Contact-Network Remodeling During Bacterial Sheath Contraction Is
 Associated with Site-Specific Evolutionary Rates in an AFP System**.
-The manuscript is a local research draft and is not distributed in this repository; no
-publication DOI or archival release DOI has been assigned. Cite the manuscript and the specific repository commit or archived release used,
+The manuscript is a local research draft and is not distributed in this repository.
+Cite the specific repository commit or [versioned release](https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.1.0) used,
 and retain the primary experimental/data citations associated with the analysis.
-
-A source repository and a persistent scholarly data deposit serve different purposes.
-Public visibility and an archived release/DOI must be established before replacing the
-manuscript's pending public-deposition statement. Local ZIP files are not persistent deposits.
 
 The author reports no funding and no competing interests. The study reanalyzes public protein
 structure and sequence data and involves no new human-participant or animal experiments.

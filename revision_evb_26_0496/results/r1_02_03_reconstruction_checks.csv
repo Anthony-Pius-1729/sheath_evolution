@@ -1,0 +1,13 @@
+protein,covariate,max_abs_diff_mean_vs_archive
+afp_Afp2,rsa,8.326672684688674e-17
+afp_Afp2,wcn,1.1102230246251565e-16
+afp_Afp2,gnm,1.1057821325266559e-13
+afp_Afp2,monomer RSA rebuilt from producer coords,0.036378781781345015
+afp_Afp3,rsa,8.326672684688674e-17
+afp_Afp3,wcn,2.220446049250313e-16
+afp_Afp3,gnm,1.0347278589506459e-13
+afp_Afp3,monomer RSA rebuilt from producer coords,8.326672684688674e-17
+diffocin,rsa,8.326672684688674e-17
+diffocin,wcn,1.1102230246251565e-16
+diffocin,gnm,5.240252676230739e-14
+diffocin,monomer RSA rebuilt from producer coords,8.326672684688674e-17

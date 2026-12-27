@@ -1,14 +1,14 @@
 {
   "archive": "reproducibility_archive.zip",
-  "status": "code/data package prepared for versioned GitHub release; DOI deposition pending",
+  "status": "local code/data package; public distribution through the versioned GitHub release",
   "version": "v1.0.1",
   "repository": "https://github.com/Anthony-Pius-1729/sheath_evolution",
   "release_url": "https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.0.1",
   "build_git_head": "3c04085e8347fe972088b66d25a04d3fc5c499c5",
   "project_files": 382,
-  "source_bytes": 111794453,
-  "archive_bytes": 37717710,
-  "sha256": "86d589a76151d28c528a67df5499a13554bdbd5c8d0f0f00ecf00ad3224757c2",
+  "source_bytes": 111795665,
+  "archive_bytes": 37717893,
+  "sha256": "f3b96d06ede2df0535914c987b9b79835ea6f65ff19bc7452fb12deb7b6f556b",
   "manuscript_documents_included": false,
   "original_atomic_coordinates_included": false,
   "reconstruction_atomic_coordinates_included": true,
@@ -21,5 +21,6 @@
   "public_distribution": "GitHub release source archive; custom large-asset uploads timed out",
   "source_download_url": "https://github.com/Anthony-Pius-1729/sheath_evolution/archive/refs/tags/v1.0.1.zip",
   "public_file_manifest": "RELEASE_FILES_SHA256.csv",
-  "packed_zip_sha256_scope": "locally prepared ZIP; not the GitHub-generated source ZIP"
+  "packed_zip_sha256_scope": "locally prepared ZIP; not the GitHub-generated source ZIP",
+  "local_documentation_updated_on": "2026-10-15"
 }

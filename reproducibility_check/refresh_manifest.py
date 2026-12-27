@@ -11,6 +11,7 @@ ROOT = HERE.parent
 def main():
     excluded = {'package_manifest.json', 'verification_report.json'}
     files = {p for p in HERE.rglob('*') if p.is_file() and p.name not in excluded
+             and not p.name.startswith('.')
              and '__pycache__' not in p.parts and 'reruns' not in p.parts}
     audit = json.loads((ROOT / 'structural_provenance_audit.json').read_text())
     files.update(ROOT / p for p in audit['source_sha256'])

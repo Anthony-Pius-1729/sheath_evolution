@@ -38,7 +38,7 @@ Study: Contact-Network Remodeling During Bacterial Sheath Contraction Is Associa
 Site-Specific Evolutionary Rates in an AFP System.
 Public source: https://github.com/Anthony-Pius-1729/sheath_evolution
 Versioned release: https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.0.1
-Snapshot: 2026-10-14. DOI: not assigned; separate archival-service deposition pending.
+Snapshot: 2026-10-15.
 The release URL identifies the publication destination; see GitHub for upload status.
 
 Extract into a new empty directory. Paths are relative to the extracted project root.
@@ -87,8 +87,7 @@ explicit zero-mode treatment that reproduces retained values.
 Publication figures are included. Manuscript drafts, LaTeX files, submission documents
 and the Overleaf ZIP are excluded, even if present locally. Authoring scripts require
 their local manuscript inputs; the retained-data verifier works with the code/data archive.
-GitHub release hosting is separate from archival-service deposition and DOI registration.
-No DOI, complete historical numerical environment or recovered historical execution
+No complete historical numerical environment or recovered historical execution
 trail is claimed. Third-party data retain their source terms; this package adds no license grant.
 '''
 archive=ROOT/'reproducibility_archive.zip'
@@ -108,6 +107,6 @@ try:
     build_head=head.stdout.strip() if head.returncode==0 else None
 except FileNotFoundError:
     build_head=None
-summary=dict(archive=archive.name,status='code/data package prepared for versioned GitHub release; DOI deposition pending',version='v1.0.1',repository='https://github.com/Anthony-Pius-1729/sheath_evolution',release_url='https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.0.1',build_git_head=build_head,project_files=len(rows),source_bytes=sum(row['bytes'] for row in rows),archive_bytes=archive.stat().st_size,sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),manuscript_documents_included=False,original_atomic_coordinates_included=False,reconstruction_atomic_coordinates_included=True,structural_measurements_reproduced_for=['AFP Afp2','AFP Afp3','Diffocin'],exact_historical_selected_subunits_verified=False)
+summary=dict(archive=archive.name,status='local code/data package; public distribution through the versioned GitHub release',version='v1.0.1',repository='https://github.com/Anthony-Pius-1729/sheath_evolution',release_url='https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.0.1',build_git_head=build_head,project_files=len(rows),source_bytes=sum(row['bytes'] for row in rows),archive_bytes=archive.stat().st_size,sha256=hashlib.sha256(archive.read_bytes()).hexdigest(),manuscript_documents_included=False,original_atomic_coordinates_included=False,reconstruction_atomic_coordinates_included=True,structural_measurements_reproduced_for=['AFP Afp2','AFP Afp3','Diffocin'],exact_historical_selected_subunits_verified=False)
 (ROOT/'REPRODUCIBILITY_ARCHIVE.json').write_text(json.dumps(summary,indent=2)+'\n')
 print(json.dumps(summary,indent=2))

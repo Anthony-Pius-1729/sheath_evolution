@@ -116,13 +116,13 @@ analysis environment. The retained IQ-TREE logs and Rate4Site commands identify 
 versions/settings; the Rate4Site directory label and self-reported version differ as
 already documented. External tool binaries/build sources are not part of the deposition ZIP.
 
-## Archive and deposition status
+## Code and data availability
 
 `reproducibility_archive.zip` supplies code, recorded sequence inputs, processed alignments,
 trees, rates, site tables, models, decision evidence, figures and documentation. Version
 v1.0.1 adds the bounded reconstruction package and its coordinate files, scripts, identifiers
 and checksums. The published v1.0.0 remains available unchanged. The source repository is
-public; separate archival-service DOI deposition remains pending. Manuscript drafts and
+public. Manuscript drafts and
 submission documents are excluded from the code/data release. No complete historical
 execution environment or original coordinate-download identity is claimed.
 
@@ -132,3 +132,23 @@ package. `RELEASE_FILES_SHA256.csv` and `verify_release_files.py` check versione
 contents after extraction. The manifest excludes itself and the generated local ZIP-build
 metadata to avoid self-referential hashes. The local packed ZIP remains available; its
 checksum is not presented as the checksum of GitHub's separately generated source ZIP.
+
+## Update for the revision (2026-12-07)
+
+Two statements above described the state at packaging and are superseded:
+
+- **Reconstruction runner.** `reproducibility_check/run_check.py` has now been executed
+  on a clean export of release v1.0.1 and passed: identical eligible-site sets for Afp2,
+  Afp3 and diffocin, and maximum absolute differences ≤ 1.1e-13 for GNM and ≤ 2.2e-16
+  for R_i, RSA and WCN. Report: `revision_evb_26_0496/run_check_v1.0.1/`.
+- **Sequence-block intervals.** The re-standardization inside each replicate described
+  under "Statistical and environment boundaries" made the intervals too narrow. The
+  revision holds standardization fixed at the original sample
+  (`revision_evb_26_0496/BOOTSTRAP_DIAGNOSIS.md`). Spatial dependence has now been
+  assessed directly with Moran's I, spatial-cluster resampling and spatial GLS; the
+  results are in `revision_evb_26_0496/results/r1_04_*`.
+
+The extended-state-only adjustment described above as untested has been fitted as a
+post hoc sensitivity analysis (`results/r1_02_03_covariate_models.csv`). The split
+between reproduced and unrecovered provenance is tabulated in
+`revision_evb_26_0496/PROVENANCE_TABLE.md`.

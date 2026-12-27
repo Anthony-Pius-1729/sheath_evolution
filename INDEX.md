@@ -16,11 +16,11 @@ The versioned files provide the scientific inputs, outputs, code and decision ev
 | **`manuscript_latex.zip`** | Editable LaTeX package with selected figures, supplementary data and build instructions. |
 | **`SUPPLEMENTARY.md` / `supplementary.tex`** | Detailed methods/results, Tables S1–S5 and Figures S1–S5. |
 | `supplementary_data/` | Full-precision tables, residue mappings, commands, selected archived outputs and source checksums. |
-| `reproducibility_archive.zip` | Local code/data archive prepared for deposition, with complete file/hash inventory; no public URL/DOI assigned. |
+| `reproducibility_archive.zip` | Local code/data archive with complete file/hash inventory; public distribution uses the GitHub v1.1.0 source release. |
 | `REPRODUCIBILITY_AUDIT.md` / `structural_provenance_audit.json` | Ordered structural selection procedure, missing input/key audit and downstream replay limits. |
 | `REVIEW_RESPONSE.md` | Item-by-item response to the supplied manuscript review. |
 | `title_page.tex` / `manuscript_for_review.tex` | Separate identifying page and optional review copy; the full author version remains `manuscript.tex`. |
-| `SUBMISSION_CHECKLIST.md` / `COVER_LETTER_DRAFT.md` | Journal preparation and remaining publication/build/deposition facts. |
+| `SUBMISSION_CHECKLIST.md` / `COVER_LETTER_DRAFT.md` | Journal preparation and remaining submission and build steps. |
 | `validate_manuscript.py` / `build_reproducibility_archive.py` | Source/numerical reporting checks and local archive preparation; neither fits models. |
 | `LATEX_README.md` | Compilation instructions; manuscript PDF build remains unverified. |
 | **`MANUSCRIPT_REVIEW.md`** | Scientific/citation review, implementation reporting discrepancies and remaining submission items. |
@@ -36,9 +36,11 @@ The versioned files provide the scientific inputs, outputs, code and decision ev
 | `results/sensitivity.csv` / `.json` | All eight archived sensitivity checks, including the two parallel variable-site restrictions beyond the literal written clause. |
 
 **Headline numbers** (adjusted remodeling effect, SD of rate per SD of `R_i`, sequence
-block-bootstrap 95% CI): diffocin **+0.035 [−0.173, +0.244]**, AFP Afp2
-**+0.435 [+0.229, +0.636]**, AFP Afp3 **+0.425 [+0.281, +0.544]**. On variable sites only,
-Afp2 falls to +0.275 [−0.023, +0.545] and Afp3 holds at +0.355 [+0.189, +0.490].
+block-bootstrap 95% CI, corrected): diffocin **+0.035 [−0.163, +0.273]**, AFP Afp2
+**+0.435 [+0.200, +0.669]**, AFP Afp3 **+0.425 [+0.214, +0.644]**. On variable sites only,
+Afp2 falls to +0.275 [−0.024, +0.521] and Afp3 holds at +0.355 [+0.139, +0.556].
+The submitted intervals re-standardised within each bootstrap replicate and were too
+narrow; `RESULTS.md` and `revision_evb_26_0496/` carry the correction.
 
 ## 2. How the test was specified and run
 

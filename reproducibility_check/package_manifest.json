@@ -3,8 +3,8 @@
   "original_frozen_sha256": "fa053d0a1422de16ea410ad110cd9f8b7506970028ad4383ee36707887e6e211",
   "files": {
     "FROZEN_ANALYSIS.md": {
-      "bytes": 10760,
-      "sha256": "7ae8f71f3e872b52dfd1e196d62b2f1e565ee27f83daa1de6f2cdb5ed28b93e3"
+      "bytes": 16876,
+      "sha256": "7c4e0ecde875b71792cf85151c0a8da27db915b4a092db13f611e170b1234b4c"
     },
     "hypothesis_test.py": {
       "bytes": 11672,
@@ -15,8 +15,8 @@
       "sha256": "fa053d0a1422de16ea410ad110cd9f8b7506970028ad4383ee36707887e6e211"
     },
     "reproducibility_check/REPRODUCIBILITY_CHECK.md": {
-      "bytes": 4982,
-      "sha256": "7adf06cfe74c7eab4520f9070fe2e787d52eff299afd142fa539471c5e57e9cd"
+      "bytes": 7763,
+      "sha256": "ac76049cf15ca435944d2ebbe497a6afe1bd5a37d46248b5af6ef74a58a255e8"
     },
     "reproducibility_check/coordinate_inputs.json": {
       "bytes": 1466,
@@ -83,8 +83,8 @@
       "sha256": "2afc2a9a8f54eea411320120513554771f689de20b8a6810f31f5afca31b6819"
     },
     "reproducibility_check/refresh_manifest.py": {
-      "bytes": 1442,
-      "sha256": "cb6170319f0d4573add0c9fc76de99c4c523eff9558dafe55496f197217586cf"
+      "bytes": 1486,
+      "sha256": "34dedf7cab2f4bbe3b1a184a1e5a6258e749525f8909b46d48d58dce38f081b2"
     },
     "reproducibility_check/remodeling.py": {
       "bytes": 7270,

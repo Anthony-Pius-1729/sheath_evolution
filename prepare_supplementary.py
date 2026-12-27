@@ -93,7 +93,7 @@ public repository,
 [https://github.com/Anthony-Pius-1729/sheath_evolution](https://github.com/Anthony-Pius-1729/sheath_evolution),
 and its versioned release, v1.0.1,
 [https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.0.1](https://github.com/Anthony-Pius-1729/sheath_evolution/releases/tag/v1.0.1).
-Separate archival-service deposition and DOI registration remain pending. Current manuscript
+Current manuscript
 drafts and submission files are excluded from the release package.
 
 ## Supplementary Methods

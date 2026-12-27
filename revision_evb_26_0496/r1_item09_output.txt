@@ -1,0 +1,52 @@
+
+=== S3_afp_Afp3_variable_only  (n=64) ===
+OLS  beta +0.355  se 0.153  CI [+0.050, +0.660]  p=0.0234
+  block=5    33 blocks  as submitted CI [+0.192, +0.581]  width 0.389  excludes 0
+  block=5    33 blocks  fixed scale  CI [+0.154, +0.640]  width 0.486  excludes 0
+  block=10   23 blocks  as submitted CI [+0.189, +0.490]  width 0.301  excludes 0
+  block=10   23 blocks  fixed scale  CI [+0.139, +0.556]  width 0.417  excludes 0
+  block=15   17 blocks  as submitted CI [+0.168, +0.534]  width 0.365  excludes 0
+  block=15   17 blocks  fixed scale  CI [+0.133, +0.581]  width 0.448  excludes 0
+  block=20   16 blocks  as submitted CI [+0.176, +0.497]  width 0.321  excludes 0
+  block=20   16 blocks  fixed scale  CI [+0.142, +0.577]  width 0.434  excludes 0
+  block=30   12 blocks  as submitted CI [+0.174, +0.481]  width 0.307  excludes 0
+  block=30   12 blocks  fixed scale  CI [+0.133, +0.556]  width 0.423  excludes 0
+  block=40   10 blocks  as submitted CI [+0.157, +0.466]  width 0.309  excludes 0
+  block=40   10 blocks  fixed scale  CI [+0.114, +0.565]  width 0.451  excludes 0
+
+=== S3_afp_Afp2_variable_only  (n=51) ===
+OLS  beta +0.275  se 0.171  CI [-0.070, +0.619]  p=0.1153
+  block=5    32 blocks  as submitted CI [+0.039, +0.549]  width 0.510  excludes 0
+  block=5    32 blocks  fixed scale  CI [+0.037, +0.554]  width 0.517  excludes 0
+  block=10   23 blocks  as submitted CI [-0.023, +0.545]  width 0.567  includes 0
+  block=10   23 blocks  fixed scale  CI [-0.024, +0.521]  width 0.545  includes 0
+  block=15   19 blocks  as submitted CI [-0.009, +0.567]  width 0.576  includes 0
+  block=15   19 blocks  fixed scale  CI [-0.009, +0.545]  width 0.555  includes 0
+  block=20   16 blocks  as submitted CI [+0.069, +0.578]  width 0.509  excludes 0
+  block=20   16 blocks  fixed scale  CI [+0.067, +0.511]  width 0.443  excludes 0
+  block=30   12 blocks  as submitted CI [+0.002, +0.545]  width 0.544  excludes 0
+  block=30   12 blocks  fixed scale  CI [+0.002, +0.453]  width 0.452  excludes 0
+  block=40    9 blocks  as submitted CI [+0.030, +0.542]  width 0.512  excludes 0
+  block=40    9 blocks  fixed scale  CI [+0.027, +0.432]  width 0.405  excludes 0
+
+=== S3_diffocin_variable_only  (n=50) ===
+OLS  beta -0.059  se 0.148  CI [-0.356, +0.238]  p=0.6916
+  block=5    24 blocks  as submitted CI [-0.314, +0.226]  width 0.540  includes 0
+  block=5    24 blocks  fixed scale  CI [-0.316, +0.234]  width 0.550  includes 0
+  block=10   16 blocks  as submitted CI [-0.339, +0.234]  width 0.573  includes 0
+  block=10   16 blocks  fixed scale  CI [-0.304, +0.267]  width 0.571  includes 0
+  block=15   14 blocks  as submitted CI [-0.403, +0.272]  width 0.675  includes 0
+  block=15   14 blocks  fixed scale  CI [-0.395, +0.301]  width 0.696  includes 0
+  block=20   11 blocks  as submitted CI [-0.338, +0.170]  width 0.507  includes 0
+  block=20   11 blocks  fixed scale  CI [-0.271, +0.226]  width 0.496  includes 0
+  block=30    9 blocks  as submitted CI [-0.444, +0.280]  width 0.724  includes 0
+  block=30    9 blocks  fixed scale  CI [-0.353, +0.378]  width 0.731  includes 0
+  block=40    7 blocks  as submitted CI [-0.428, +0.192]  width 0.620  includes 0
+  block=40    7 blocks  fixed scale  CI [-0.317, +0.258]  width 0.575  includes 0
+
+wrote r1_item09_block_sweep.csv and r1_item09_slope_draws_block10.csv
+
+--- stability summary (fixed-scale estimator) ---
+S3_afp_Afp2_variable_only    width 0.405-0.555  excludes zero in 4/6 block sizes
+S3_afp_Afp3_variable_only    width 0.417-0.486  excludes zero in 6/6 block sizes
+S3_diffocin_variable_only    width 0.496-0.731  excludes zero in 0/6 block sizes

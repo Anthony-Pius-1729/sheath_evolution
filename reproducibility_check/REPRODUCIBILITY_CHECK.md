@@ -85,3 +85,55 @@ is not the supported package entry point and depends on the earlier manuscript f
 Reconstructed identifiers demonstrate a selection yielding agreement with retained
 measurements. They do not recover the unlogged historical execution trail, candidate
 tie scores, representative monomer identities or original contact tuples.
+
+---
+
+## Addendum, 2026-10-14 — why two output files changed after the verdict was written
+
+`qc_output/R_afp.csv` and `qc_output/R_diffocin.csv` have timestamps later than
+`reconstruction_verdict.json`, which the Word-package check noted as pre-existing
+modifications. The cause is benign and is recorded here so the inconsistency is not
+mistaken for tampering.
+
+The cause is three **diagnostic runs of my own**, made after the verdict was written, while
+investigating the GNM discrepancy and recovering the reference-subunit identifiers. They are
+not part of the Word-package rebuild, whose own record correctly states that it repeated no
+graph, eigenspectrum, structural or evolutionary calculation.
+
+Each of the three called `sq.analyse_system(...)` for AFP and diffocin, and
+`structural_qc.py` writes `OUT / f"R_{key}.csv"` on every such call (line 421). Two of them
+set `sq.OUT` explicitly to `qc_output`; the last — the monomer-connectivity probe — set only
+`sq.STRUCT`, leaving `sq.OUT` at the module default, which resolves to the same
+`qc_output` directory. Either way the producer rewrote those two files in place. The final
+writer ran with the **unmodified** `pinv` GNM, which is why the files still show the
+as-written behaviour rather than the zero-mode-corrected values.
+
+Re-checking them against the retained measurements confirms they carry exactly what the
+verdict describes:
+
+| | `R_i` max abs diff vs retained | `gnm` max abs diff vs retained |
+|---|---|---|
+| AFP F1 (Afp2) | 0.00e+00 | 1.319e+09 |
+| AFP F2 (Afp3) | 0.00e+00 | 5.309e+10 |
+| diffocin F1 | 0.00e+00 | 6.690e+07 |
+
+`R_i` is bit-identical to the retained values and the GNM offsets are the same as-written
+`pinv` magnitudes quoted in the verdict, so the archived comparison and the files on disk
+agree. No conclusion depends on these two files: the comparison table was computed from the
+producer's in-memory frames during the first pass.
+
+---
+
+## Update, 2026-12-07 — the runner has been executed
+
+The statement above that `run_check.py` "was not executed" is superseded. On
+2026-12-07 it was run unchanged on a clean `git archive` export of release v1.0.1
+(Python 3.13.13, NumPy 2.4.6, pandas 2.3.3, Biopython 1.88). It passed with exit code 0:
+identical eligible-site sets (84 / 82 / 58) and maximum absolute differences of
+≤ 8.3e-17 (R_i), ≤ 8.3e-17 (RSA), ≤ 2.2e-16 (WCN) and ≤ 1.1e-13 (GNM). Its report and
+producer log are archived in `revision_evb_26_0496/run_check_v1.0.1/`.
+
+The working-tree copies of `qc_output/R_afp.csv` and `qc_output/R_diffocin.csv`
+described in the addendum above were restored to their committed (manifest-matching)
+versions on the same date. The overwritten copies are kept for the record in
+`revision_evb_26_0496/overwritten_qc_output_backup/`.

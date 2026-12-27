@@ -186,3 +186,89 @@ are retained in `reproducibility_check/FROZEN_ANALYSIS_original.md` and the pack
    the historical LAPACK build or its eigenvalue handling. Original producer files,
    structural measurements, rates and fitted models remain unchanged. See
    `reproducibility_check/REPRODUCIBILITY_CHECK.md`.
+
+---
+
+## Review-triggered revision record (added 2026-12-07)
+
+Trigger: decision letter for manuscript EVB-26-0496 (Evolutionary Bioinformatics),
+received 2026-12-07, verbatim in `revision_evb_26_0496/DECISION_LETTER.md`. Everything
+above remains unchanged. The primary datasets, rates, site tables, model form and point
+estimates are not altered by anything below. Code, outputs and the item-by-item status
+are in `revision_evb_26_0496/` (`COVERAGE.md` is the checklist).
+
+3. **Bootstrap standardization (implementation correction).** `block_bootstrap` in
+   `hypothesis_test.py` re-standardized predictors and response inside every replicate.
+   That rescales each replicate's slope and makes the percentile interval too narrow
+   (narrower than OLS for Afp3, 0.263 vs 0.453). Section 5's estimand is the standardized
+   coefficient of the fitted sample, so the revision holds standardization fixed at the
+   original sample. Block definition, replicate count and seed are unchanged. With the
+   correction, every interval reported as excluding or including zero still does so.
+   Diagnosis: `revision_evb_26_0496/BOOTSTRAP_DIAGNOSIS.md`.
+4. **Post hoc analyses requested by the reviewers.** Section 6 closes the list of
+   sensitivity analyses. The analyses below were added at the reviewers' request after
+   the primary results were known. They are labelled post hoc wherever they are
+   reported, they do not replace the primary result, and each is reported in full
+   whichever way it falls:
+   - contact cutoff (4.0–6.0 Å) × eligibility (|union| ≥ 2–5), regressions refitted
+     (Reviewer 1, item 1);
+   - extended-state, contracted-state and both-state monomer covariates (Reviewer 1,
+     item 2). This tests the extended-state-only model that deviation 1 above records
+     as untested;
+   - assembly burial, contact abundance, interface multiplicity and per-residue B-factor
+     as added covariates (Reviewer 1, item 3; Reviewer 2, major 3);
+   - Moran's I, sequence blocks of 5–40, spatial-cluster bootstrap and spatial GLS
+     (Reviewer 1, item 4; Reviewer 2, major 2);
+   - propagation of Rate4Site posterior SDs (Reviewer 1, item 5);
+   - leverage, Cook's distance, influential-site removal and leave-one-region-out refits
+     (Reviewer 1, item 6);
+   - a 3-df natural spline in R and a three-level R (0 / partial / 1), both specified in
+     `a5_diagnostics.py` before fitting (Reviewer 1, item 7);
+   - blocked cross-validation with standardization fitted on training folds only
+     (Reviewer 1, item 8);
+   - copy-to-copy within-state Jaccard, reference-averaged R_i, and coordinate
+     perturbation at 0.25 / 0.5 / 1.0 Å RMS (Reviewer 2, major 3).
+
+   Two follow-ups were added after the first adjusted fits, to check whether an
+   attenuation depended on one specification: `a1b_bfactor_detail.py` (B-factor of each
+   map separately) and `a3b_contact_density.py` (contact density on linear, log,
+   per-state and spline scales, within tertiles, and across all 20 contact definitions).
+   They are reported as follow-ups, not as planned analyses.
+5. **Wording.** This repository's history begins on 2026-10-13, after the primary fits,
+   so it cannot time-stamp this specification. The revised manuscript therefore calls
+   the analysis "planned" or "documented before fitting" rather than "prespecified",
+   and section 8's disclosure of prior exposure stands as written.
+6. **Reconstruction runner executed (2026-12-07).** `reproducibility_check/run_check.py`,
+   previously only syntax-checked, was run on a clean export of release v1.0.1. It
+   passed: identical eligible-site sets for all three proteins, and maximum absolute
+   differences of at most 1.1e-13 (GNM) and 2.2e-16 (R, RSA, WCN). The report is in
+   `revision_evb_26_0496/run_check_v1.0.1/`.
+
+7. **Contact-number analyses and reframing (later on 2026-12-07).** The follow-up in
+   item 4 (`a3b_contact_density.py`) showed that adjusting for intermolecular contact
+   number N_i = (|C_E| + |C_C|)/2 removes the AFP remodeling coefficient (Afp2 0.435 to
+   0.062, Afp3 0.425 to 0.114). After seeing this, the author chose to reframe the
+   manuscript around contact number. N_i was then analyzed as the focal predictor in
+   place of R_i (model C) and alongside it (model CR), with the same monomer covariates,
+   in `a7_contact_number.py`: corrected block bootstrap, rate-posterior propagation, log
+   form, the 20 contact definitions (2,000 replicates each), variable sites, added
+   B-factor / burial / partner multiplicity, influence and leave-one-region-out refits,
+   spatial-cluster bootstrap, spatial GLS, Moran's I and blocked cross-validation.
+   Figures: `a8_figures_contact_number.py` (Figure 4, Figure S10). Every contact-number
+   result was specified after the remodeling results, including the attenuation, were
+   known. They are post hoc and hypothesis-generating; the manuscript says that contact
+   number needs confirmation in an independent system. Diffocin's contact-number
+   association, which appears only after covariate adjustment and worsens held-out
+   prediction, is not counted as replication. The planned remodeling analysis is still
+   reported in full as the planned result.
+8. **Bootstrap versus robust standard errors (diagnostic).** `boot_diag4.py` compares
+   the classical OLS standard error, HC0/HC3 robust standard errors and an
+   independent-site pairs bootstrap (fixed scale, 10,000 replicates, seed 20261013) to
+   explain why corrected intervals can remain narrower than OLS intervals (Reviewer 1,
+   item 9). The independent-site bootstrap SD tracks HC3; the remaining difference is
+   heteroscedasticity, not dependence. No reported estimate changes.
+9. **Scripted outputs.** `a9_tableS5_shared_contacts.py` regenerates two files first
+   computed inline: the corrected Table S5 intervals (the eight archived sensitivity
+   specifications refitted from their saved site tables with the corrected bootstrap)
+   and the share of AFP contact identities involving the other AFP protein (Reviewer 2,
+   major 4). Its `--check` mode reproduced both saved files exactly.

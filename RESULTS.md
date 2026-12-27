@@ -66,7 +66,7 @@ Per protein, across sites, all variables z-scored within protein:
 | **β_R** | **+0.035** | **+0.435** | **+0.425** |
 | SE | 0.135 | 0.118 | 0.114 |
 | OLS 95% CI (independent sites) | [−0.237, +0.306] | [+0.201, +0.669] | [+0.198, +0.651] |
-| **block-bootstrap 95% CI** | **[−0.173, +0.244]** | **[+0.229, +0.636]** | **[+0.281, +0.544]** |
+| **block-bootstrap 95% CI** | **[−0.163, +0.273]** | **[+0.200, +0.669]** | **[+0.214, +0.644]** |
 | p (OLS, independent sites) | 0.80 | 0.0004 | 0.00036 |
 | partial R² of `R_i` | 0.001 | 0.148 | 0.155 |
 | model R² | 0.121 | 0.226 | 0.209 |
@@ -75,6 +75,11 @@ Per protein, across sites, all variables z-scored within protein:
 | β_GNM | −0.545 | +0.137 | +0.279 |
 | VIF: `R_i` | 1.11 | 1.41 | 1.24 |
 | VIF: RSA / WCN / GNM | 3.17 / 8.39 / 5.06 | 2.06 / 4.99 / 4.45 | 2.12 / 4.69 / 3.95 |
+
+The block-bootstrap intervals above are the corrected ones; see **Bootstrap scaling** under
+the limitations. Point estimates, OLS statistics and partial R² are unchanged.
+`results/hypothesis_test_primary.json` retains the submitted intervals; the corrected values
+at full precision are in `revision_evb_26_0496/results/`.
 
 In both AFP proteins a one-SD increase in remodeling corresponds to roughly **0.43 SD
 faster evolution** after adjustment. The partial R² of about 0.15 is **not** the proportion
@@ -106,14 +111,14 @@ but extend the literal written variable-site clause. They are disclosed as archi
 
 | analysis | sites | β_R | block-bootstrap CI |
 |---|---|---|---|
-| Diffocin — set as screened (n = 35) | 58 | +0.071 | [−0.152, +0.302] |
-| Diffocin — collinear-frame set (n = 66) | 58 | +0.121 | [−0.118, +0.361] |
-| Diffocin — variable sites only | 50 | −0.059 | [−0.339, +0.234] |
-| AFP Afp2 — variable sites only | 51 | +0.275 | [−0.023, +0.545] |
-| AFP Afp3 — variable sites only | 64 | +0.355 | [+0.189, +0.490] |
-| Diffocin — occupancy ≥50% | 58 | +0.035 | [−0.173, +0.244] |
-| AFP Afp2 — occupancy ≥50% | 84 | +0.435 | [+0.229, +0.636] |
-| AFP Afp3 — occupancy ≥50% | 82 | +0.419 | [+0.277, +0.541] |
+| Diffocin — set as screened (n = 35) | 58 | +0.071 | [−0.147, +0.331] |
+| Diffocin — collinear-frame set (n = 66) | 58 | +0.121 | [−0.123, +0.384] |
+| Diffocin — variable sites only | 50 | −0.059 | [−0.304, +0.267] |
+| AFP Afp2 — variable sites only | 51 | +0.275 | [−0.024, +0.521] |
+| AFP Afp3 — variable sites only | 64 | +0.355 | [+0.139, +0.556] |
+| Diffocin — occupancy ≥50% | 58 | +0.035 | [−0.163, +0.273] |
+| AFP Afp2 — occupancy ≥50% | 84 | +0.435 | [+0.200, +0.669] |
+| AFP Afp3 — occupancy ≥50% | 82 | +0.419 | [+0.216, +0.649] |
 
 Three things follow, and all belong in the Results rather than the Discussion.
 
@@ -121,8 +126,8 @@ Three things follow, and all belong in the Results rather than the Discussion.
    across the set as screened, the 66-sequence collinear-frame set with its own tree and
    rate run, the variable-site restriction and the relaxed occupancy threshold. Every
    interval spans zero. The intervals are wide enough to contain effects of potentially
-   meaningful magnitude (the primary interval reaches +0.244, and the collinear-frame
-   interval +0.361), so this is a failure to detect an association, **not** evidence that
+   meaningful magnitude (the primary interval reaches +0.273, and the collinear-frame
+   interval +0.384), so this is a failure to detect an association, **not** evidence that
    remodeling has no evolutionary relationship in diffocin.
 2. **The occupancy threshold does not matter.** Relaxing it to 50% adds no sites for
    diffocin or Afp2 and one for Afp3, where β_R moves from +0.425 to +0.419. No conclusion
@@ -130,10 +135,10 @@ Three things follow, and all belong in the Results rather than the Discussion.
 3. **The Afp2 evidence weakens when invariant sites are omitted.** Thirty-three of Afp2's
    84 structural sites carry no substitution in a 27-sequence alignment.
    Restricted to its 51 variable sites, β_R falls from +0.435 to +0.275 with a CI including
-   zero ([−0.023, +0.545]). **Afp2 is unresolved on variable sites alone.** The restriction
+   zero ([−0.024, +0.521]). **Afp2 is unresolved on variable sites alone.** The restriction
    changes the population of sites represented by the estimate; it does not establish that
    the primary association is artifactual. Afp3, with 64 variable sites, retains +0.355
-   [+0.189, +0.490].
+   [+0.139, +0.556].
 
 The defensible statement is therefore narrower than the primary table suggests: the
 association is supported in **AFP Afp3**, directionally consistent in Afp2 but not
@@ -181,26 +186,36 @@ and with three proteins from two systems it should not try.
 - **Covariate-state reporting.** The retained structural producer averages both monomer
   states, whereas the written specification says extended-state only. Separate state values
   are not archived. The manuscript reports this mismatch and uses the saved predictors
-  without refitting or retrospectively choosing states.
+  without refitting or retrospectively choosing states. State-specific values were
+  recomputed from the packaged coordinates during the revision and the models refitted post
+  hoc: with extended-state covariates β_R was +0.419 (Afp2) and +0.418 (Afp3)
+  (`revision_evb_26_0496/`).
 
 - **Dependence between sites is addressed along the sequence, not in three dimensions.**
   The block bootstrap resamples **contiguous 10-residue windows of the reference numbering**
   (diffocin 17 blocks, Afp2 26, Afp3 23; 1–10 analysed sites per block, median 2–3). It
   allows local sequence dependence, but does not necessarily account for dependence between
   residues far apart in sequence but adjacent in the folded sheath. No explicit spatial or
-  3D-neighbourhood model was fitted.
-- **Bootstrap scaling.** Predictors and the response are re-standardised **within each
-  bootstrap replicate**, so the interval is for the standardised slope re-estimated on each
-  resample and absorbs resample-to-resample changes in predictor spread; it is not an
-  interval for the slope in fixed original units.
-- **Rate uncertainty is not propagated, and β_R should not be read as a precisely estimated
-  biological effect.** The regression treats estimated rates as observed outcomes, while
-  Rate4Site reports a substantial posterior SD per site (median 0.401 for diffocin, 0.218
+  3D-neighbourhood model was fitted in the planned analysis; Moran's I of the residuals, a
+  bootstrap over Ward clusters of Cα coordinates and spatial GLS were added post hoc during
+  the revision (`revision_evb_26_0496/`).
+- **Bootstrap scaling (corrected).** The submitted intervals re-standardised predictors and
+  the response **within each bootstrap replicate**. That absorbed resample-to-resample
+  changes in predictor spread and made every interval too narrow. Standardization is now
+  held fixed at the original sample, so the interval is for the standardised slope in the
+  units of the original fit. Every interval in this file is the corrected one, and none
+  changed its relation to zero.
+- **Rate uncertainty is not propagated in the planned analysis, and β_R should not be read
+  as a precisely estimated biological effect.** The regression treats estimated rates as
+  observed outcomes, while Rate4Site reports a substantial posterior SD per site (median
+  0.401 for diffocin, 0.218
   and 0.214 for Afp2 and Afp3 — 27–42% of the between-site rate SD). Inverse-variance
   weighting is not an obvious remedy: Rate4Site's posterior SD depends on conservation and
   hence on the rate itself, so naive weighting could bias the association it is meant to
-  stabilise. No measurement-error model was prespecified, and none was introduced afterwards
-  to strengthen the result.
+  stabilise. No measurement-error model was planned. During the revision,
+  rate uncertainty was propagated post hoc by drawing 2,000 rate vectors from the per-site
+  Rate4Site posteriors and refitting: this widened the standard errors by 4–11% and changed
+  no conclusion (`revision_evb_26_0496/`).
 - **Substitution model.** Rate4Site 2.01 does not implement LG; rates use WAG+Γ in all three
   primary datasets, while ModelFinder's overall choice for diffocin was LG+F+I+G4. WAG was
   the best-fitting *available* matrix in each of the three primary datasets. The two diffocin
